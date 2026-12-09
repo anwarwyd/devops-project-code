@@ -2,6 +2,20 @@
 
 This guide walks through setting up Gitweb with Apache on Ubuntu in sequential order: initializing your Git storage, installing the software, enabling Apache modules, and pushing code.
 
+Gitweb CGI, conf and static files are as follows:
+- Main CGI script (generated index page): `/usr/share/gitweb/gitweb.cgi`
+- Static assets (CSS, JS, logos): `/usr/share/gitweb/static/`
+- Apache URL mapping config: `/etc/apache2/conf-available/gitweb.conf`
+- Gitweb Settings: `/etc/gitweb.conf`
+
+**How we implemented Repo commit checks?**
+```bash
+curl -X GET "https://api.github.com/repos/{owner}/{repo}/commits?per_page=1" \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer YOUR_GITHUB_TOKEN" \
+  -H "User-Agent: nexverse-learning-lms"
+```
+
 ---
 
 ## Step 1: Initialize Your Git Repository Directory
