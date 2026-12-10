@@ -25,3 +25,12 @@ resource "aws_security_group" "nginx_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
+#resource "aws_security_group" "test" {
+#  name = ""
+#  description = ""
+
+#  ingress {} OR logic in between blocks
+#  ingress {}
+#  egress {}
+#}
