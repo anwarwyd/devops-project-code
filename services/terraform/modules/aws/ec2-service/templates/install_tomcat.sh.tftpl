@@ -1,0 +1,8 @@
+#!/bin/bash
+yum update -y
+yum install -y java-${java_version}-amazon-corretto tomcat
+
+# Set an environment variable for Tomcat
+echo "APP_ENV=${app_env}" >> /etc/tomcat/tomcat.conf
+
+systemctl enable --now tomcat
