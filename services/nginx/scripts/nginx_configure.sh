@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash #shebang
 
 DOMAIN1=devops.nexverselearning.com
 DOMAIN2=lab.nexverselearning.com

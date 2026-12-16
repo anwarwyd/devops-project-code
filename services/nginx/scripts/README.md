@@ -7,9 +7,9 @@
 - Configure nginx with Include directive for main and http
 
 ### Execution
-1. Move the script into the instance home folder by doing `git clone`
+1. Move the script into the instance home folder by doing `git clone https://github.com/azrics/devops-project-code.git`
 2. Give execute bit on for the script. `chmod +x file_name`
 3. Navigate to `scripts` and run the script using `./nginx_configure.sh`
 
 ### Testing
-1. Verify the automation by `curl $DOMAIN1
+1. Verify the automation by `curl $DOMAIN1`
