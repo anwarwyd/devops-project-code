@@ -22,6 +22,13 @@ ln -s /home/ubuntu/devops-project-code/services/nginx/sites-available/nexverse.c
 ln -s /home/ubuntu/devops-project-code/services/nginx/static/$DOMAIN1 /var/www/$DOMAIN1
 ln -s /home/ubuntu/devops-project-code/services/nginx/static/$DOMAIN2 /var/www/$DOMAIN2
 
+ln -s /etc/nginx/sites-available/nexverse.conf /etc/nginx/sites-enabled/nexverse.conf
+
+chmod o+x /home/ubuntu 
+
+sudo systemctl reload nginx
+sudo systemctl status nginx
+
 # Testing
 curl -I http://$DOMAIN1
 curl -I http://$DOMAIN2
