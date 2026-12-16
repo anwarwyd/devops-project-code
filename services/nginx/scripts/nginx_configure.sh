@@ -20,9 +20,6 @@ case $1 in
 
         # git clone https://github.com/devops-project-code.git /home/ubuntu/devops-project-code
 
-        sudo mkdir -p /var/www/$DOMAIN1 && echo "Directory /var/www/$DOMAIN1 created successfully." || echo "Failed to create directory /var/www/$DOMAIN1."
-        sudo mkdir -p /var/www/$DOMAIN2 && echo "Directory /var/www/$DOMAIN2 created successfully." || echo "Failed to create directory /var/www/$DOMAIN2."
-
         sudo mkdir -p /etc/nginx/main.d && echo "Directory /etc/nginx/main.d created successfully." || echo "Failed to create directory /etc/nginx/main.d."
 
         sudo ln -s /home/ubuntu/devops-project-code/services/nginx/conf.d/http.conf /etc/nginx/conf.d/http.conf
