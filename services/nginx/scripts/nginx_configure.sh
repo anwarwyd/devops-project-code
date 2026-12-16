@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash #shebang
 
 if [[ $# -ne 2 ]]; then
     echo "Usage: $0 <domain1> <domain2>"
