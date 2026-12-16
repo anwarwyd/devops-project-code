@@ -1,17 +1,18 @@
 #!/bin/bash
 
-if [[ $1 != install ]] || [[ $1 != destroy ]]; then
-    echo "Usage: $0 <install|destroy> <domain1> <domain2>"
-    exit 1
-fi
-
-if [[ $# -ne 3 ]]; then
+if [[ $1 != install && $1 != destroy ]]; then
     echo "Usage: $0 <install|destroy> <domain1> <domain2>"
     exit 1
 fi
 
 case $1 in
     install)
+
+        if [[ $# -ne 3 ]]; then
+            echo "Usage: $0 <install> <domain1> <domain2>"
+            exit 1
+        fi
+
         echo "Installing Nginx configuration for $2 and $3"
 
         DOMAIN1=$2
@@ -19,10 +20,10 @@ case $1 in
 
         # git clone https://github.com/devops-project-code.git /home/ubuntu/devops-project-code
 
-        sudo mkdir -p /var/www/$DOMAIN1
-        sudo mkdir -p /var/www/$DOMAIN2
+        sudo mkdir -p /var/www/$DOMAIN1 && echo "Directory /var/www/$DOMAIN1 created successfully." || echo "Failed to create directory /var/www/$DOMAIN1."
+        sudo mkdir -p /var/www/$DOMAIN2 && echo "Directory /var/www/$DOMAIN2 created successfully." || echo "Failed to create directory /var/www/$DOMAIN2."
 
-        sudo mkdir -p /etc/nginx/main.d
+        sudo mkdir -p /etc/nginx/main.d && echo "Directory /etc/nginx/main.d created successfully." || echo "Failed to create directory /etc/nginx/main.d."
 
         sudo ln -s /home/ubuntu/devops-project-code/services/nginx/conf.d/http.conf /etc/nginx/conf.d/http.conf
         sudo ln -s /home/ubuntu/devops-project-code/services/nginx/main.d/main.conf /etc/nginx/main.d/main.conf
@@ -33,8 +34,8 @@ case $1 in
         #     echo "include /etc/nginx/main.d/*.conf;" >> /etc/nginx/nginx.conf
         # fi
 
-        sudo ln -s /home/ubuntu/devops-project-code/services/nginx/static/site1 /var/www/$DOMAIN1
-        sudo ln -s /home/ubuntu/devops-project-code/services/nginx/static/site2 /var/www/$DOMAIN2
+        sudo ln -sfn /home/ubuntu/devops-project-code/services/nginx/static/site1 /var/www/$DOMAIN1 && ls -l /var/www/$DOMAIN1  
+        sudo ln -sfn /home/ubuntu/devops-project-code/services/nginx/static/site2 /var/www/$DOMAIN2 && ls -l /var/www/$DOMAIN2
 
         sudo ln -s /etc/nginx/sites-available/nexverse.conf /etc/nginx/sites-enabled/nexverse.conf
 
@@ -47,7 +48,12 @@ case $1 in
         curl -I http://$DOMAIN2
         ;;
     destroy)
-        echo "Destroying Nginx configuration for $2 and $3"
+        if [[ $# -ne 3 ]]; then
+            echo "Usage: $0 <destroy> <domain1> <domain2>"
+            exit 1
+        fi
+        
+        echo "Destroying Nginx configuration for both sites"
 
         sudo rm -f /etc/nginx/conf.d/http.conf
         sudo rm -f /etc/nginx/main.d/main.conf
