@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoreOps | Sandbox & Labs Dashboard</title>
+  <link rel="stylesheet" href="labs.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">Core<span>Ops</span></a>
+        <span class="env-tag">LABS</span>
+      </div>
+      <nav class="side-nav">
+        <a href="#" class="active">Overview</a>
+        <a href="#">Active Environments</a>
+        <a href="#">Cluster Nodes</a>
+        <a href="#">CI/CD Runners</a>
+        <a href="#">Network Topologies</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="back-link">&larr; Back to Landing Page</a>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div>
+          <h1>Sandbox Environments</h1>
+          <p class="subtitle">Ephemeral infrastructure clusters and testing sandboxes</p>
+        </div>
+        <div class="topbar-status">
+          <span class="dot online"></span> Cluster Health: <strong>99.98%</strong>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Metrics Row -->
+        <section class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Active Labs</span>
+            <div class="metric-value">4 / 6</div>
+            <span class="metric-trend positive">2 slots available</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">CPU Allocation</span>
+            <div class="metric-value">64%</div>
+            <div class="progress-bar"><div class="fill" style="width: 64%;"></div></div>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Memory Usage</span>
+            <div class="metric-value">41.2 GB</div>
+            <div class="progress-bar"><div class="fill" style="width: 52%;"></div></div>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Avg Build Time</span>
+            <div class="metric-value">1m 42s</div>
+            <span class="metric-trend positive">-14s vs last week</span>
+          </div>
+        </section>
+
+        <!-- Lab Environments Grid -->
+        <section class="section-block">
+          <div class="section-header">
+            <h2>Provisioned Sandboxes</h2>
+          </div>
+          <div class="labs-grid">
+            <article class="lab-card">
+              <div class="lab-header">
+                <span class="status-pill running">Running</span>
+                <span class="lab-id">lab-k8s-01</span>
+              </div>
+              <h3>Kubernetes Ingress & Mesh Lab</h3>
+              <p>3-node k3s cluster running Istio service mesh and Prometheus exporters.</p>
+              <div class="lab-meta">
+                <span>Region: <strong>eu-north-1</strong></span>
+                <span>Uptime: <strong>14h 22m</strong></span>
+              </div>
+              <div class="lab-actions">
+                <a href="#" class="btn-sm primary">Open Console</a>
+                <a href="#" class="btn-sm">Metrics</a>
+              </div>
+            </article>
+
+            <article class="lab-card">
+              <div class="lab-header">
+                <span class="status-pill running">Running</span>
+                <span class="lab-id">lab-tf-04</span>
+              </div>
+              <h3>Terraform Drift & State Sandbox</h3>
+              <p>Isolated LocalStack environment for testing IaC modules and state locking.</p>
+              <div class="lab-meta">
+                <span>Region: <strong>local-docker</strong></span>
+                <span>Uptime: <strong>03h 10m</strong></span>
+              </div>
+              <div class="lab-actions">
+                <a href="#" class="btn-sm primary">Open Console</a>
+                <a href="#" class="btn-sm">Logs</a>
+              </div>
+            </article>
+
+            <article class="lab-card">
+              <div class="lab-header">
+                <span class="status-pill degraded">Provisioning</span>
+                <span class="lab-id">lab-sec-09</span>
+              </div>
+              <h3>Zero-Trust Vault & OIDC Lab</h3>
+              <p>HashiCorp Vault dynamic secrets rotation with short-lived SSH certificates.</p>
+              <div class="lab-meta">
+                <span>Region: <strong>eu-central-1</strong></span>
+                <span>ETA: <strong>~45 sec</strong></span>
+              </div>
+              <div class="lab-actions">
+                <a href="#" class="btn-sm disabled">Initializing...</a>
+              </div>
+            </article>
+
+            <article class="lab-card">
+              <div class="lab-header">
+                <span class="status-pill stopped">Stopped</span>
+                <span class="lab-id">lab-chaos-02</span>
+              </div>
+              <h3>Chaos Engineering & Fault Injection</h3>
+              <p>Network latency and pod-kill simulations for microservice resilience testing.</p>
+              <div class="lab-meta">
+                <span>Region: <strong>eu-north-1</strong></span>
+                <span>Last run: <strong>2d ago</strong></span>
+              </div>
+              <div class="lab-actions">
+                <a href="#" class="btn-sm">Start Instance</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Recent Logs Table -->
+        <section class="section-block">
+          <div class="section-header">
+            <h2>Recent Activity Log</h2>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Environment</th>
+                  <th>Event</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">14:28:11 UTC</td>
+                  <td class="mono">lab-k8s-01</td>
+                  <td>Helm chart <code>ingress-nginx</code> upgraded to v4.11</td>
+                  <td><span class="badge-ok">Success</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">14:15:04 UTC</td>
+                  <td class="mono">lab-sec-09</td>
+                  <td>Terraform apply triggered by webhook</td>
+                  <td><span class="badge-warn">In Progress</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">13:49:52 UTC</td>
+                  <td class="mono">lab-tf-04</td>
+                  <td>Snapshot backup saved to S3 bucket</td>
+                  <td><span class="badge-ok">Success</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
