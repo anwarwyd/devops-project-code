@@ -4,7 +4,7 @@
 - Enter A record for the domains in DNS provider
 - Must have a shell access over web or over a ssh client.
 - Install Nginx manually
-- Configure nginx with Include directive for main and http
+- Configure nginx with Include directive for main and http. Comment out server_tokens directive.
 - Add the domain name in `nginx/sites-available/server.conf`
 
 ### Execution

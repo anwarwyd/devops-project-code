@@ -24,7 +24,7 @@ case $1 in
 
         sudo ln -s /home/ubuntu/devops-project-code/services/nginx/conf.d/http.conf /etc/nginx/conf.d/http.conf
         sudo ln -s /home/ubuntu/devops-project-code/services/nginx/main.d/main.conf /etc/nginx/main.d/main.conf
-        sudo ln -s /home/ubuntu/devops-project-code/services/nginx/sites-available/nexverse.conf /etc/nginx/sites-available/nexverse.conf
+        sudo ln -s /home/ubuntu/devops-project-code/services/nginx/sites-available/server.conf /etc/nginx/sites-available/server.conf
 
         # Add the Include directive to the main nginx.conf file
         # if ! grep -q "include /etc/nginx/main.d/*.conf;" /etc/nginx/nginx.conf; then
@@ -34,7 +34,7 @@ case $1 in
         sudo ln -sfn /home/ubuntu/devops-project-code/services/nginx/static/site1 /var/www/$DOMAIN1 && ls -l /var/www/$DOMAIN1  
         sudo ln -sfn /home/ubuntu/devops-project-code/services/nginx/static/site2 /var/www/$DOMAIN2 && ls -l /var/www/$DOMAIN2
 
-        sudo ln -s /etc/nginx/sites-available/nexverse.conf /etc/nginx/sites-enabled/nexverse.conf
+        sudo ln -s /etc/nginx/sites-available/server.conf /etc/nginx/sites-enabled/server.conf
 
         sudo chmod o+x /home/ubuntu 
 
@@ -54,10 +54,10 @@ case $1 in
 
         sudo rm -f /etc/nginx/conf.d/http.conf
         sudo rm -f /etc/nginx/main.d/main.conf
-        sudo rm -f /etc/nginx/sites-enabled/nexverse.conf
+        sudo rm -f /etc/nginx/sites-enabled/server.conf
         sudo rm -rf /var/www/$2
         sudo rm -rf /var/www/$3
-        sudo rm -f /etc/nginx/sites-available/nexverse.conf
+        sudo rm -f /etc/nginx/sites-available/server.conf
         sudo rm -rf /etc/nginx/main.d
         ;;
     *)
